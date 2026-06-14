@@ -1,0 +1,87 @@
+---
+import { aboutParagraphs, pillars } from "../data/content";
+---
+
+<section id="about" class="about">
+  <div class="wrap">
+    <span class="section-label reveal">About</span>
+
+    <h2 class="headline about-head reveal" data-delay="0.05s">
+      Inference is easy.<br />Everything around it isn't.
+    </h2>
+
+    <div class="about-body">
+      {
+        aboutParagraphs.map((p, i) => (
+          <p class="about-p reveal" data-delay={`${0.08 * (i + 1)}s`}>
+            {p}
+          </p>
+        ))
+      }
+    </div>
+
+    <div class="pillars">
+      {
+        pillars.map((p, i) => (
+          <article class="pillar tilt reveal" data-delay={`${0.06 * i}s`}>
+            <span class="pillar-index mono">0{i + 1}</span>
+            <h3 class="pillar-title">{p.title}</h3>
+            <p class="pillar-body">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-head {
+    max-width: 16ch;
+    margin-bottom: 3.5rem;
+  }
+  .about-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.2rem;
+    max-width: 1000px;
+    margin-bottom: 5rem;
+  }
+  .about-p {
+    color: var(--text-dim);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.4rem;
+  }
+  .pillar {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 1.8rem 1.6rem 2rem;
+    transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .pillar:hover {
+    border-color: rgba(236, 232, 225, 0.22);
+    background: var(--panel-strong);
+  }
+  .pillar-index {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin: 0.9rem 0 0.7rem;
+  }
+  .pillar-body {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+</style>

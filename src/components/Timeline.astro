@@ -1,0 +1,199 @@
+---
+import { timeline, achievements } from "../data/content";
+
+const accentVar: Record<string, string> = {
+  ok: "var(--ok)",
+  cyan: "var(--cyan)",
+  amber: "var(--amber)",
+};
+---
+
+<section id="timeline" class="timeline">
+  <div class="wrap">
+    <span class="section-label reveal">Experience & Education</span>
+    <h2 class="headline timeline-head reveal" data-delay="0.05s">The trajectory.</h2>
+
+    <div class="tl">
+      {
+        timeline.map((item, i) => (
+          <article class="tl-item reveal" data-delay={`${0.04 * i}s`}>
+            <div class="tl-marker">
+              <span class={`tl-dot ${item.kind}`} aria-hidden="true" />
+              <span class="tl-rule" aria-hidden="true" />
+            </div>
+            <div class="tl-content">
+              <span class="tl-period mono">{item.period}</span>
+              <h3 class="tl-role">{item.role}</h3>
+              <p class="tl-org mono">
+                {item.org}
+                {item.location ? <em> · {item.location}</em> : null}
+              </p>
+              <ul class="tl-points">
+                {item.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="ach">
+      <h3 class="ach-head mono reveal">Achievements</h3>
+      <div class="ach-grid">
+        {
+          achievements.map((a, i) => (
+            <article
+              class="ach-card tilt reveal"
+              data-delay={`${0.05 * i}s`}
+              style={`--c: ${accentVar[a.accent]}`}
+            >
+              <span class="ach-bar" aria-hidden="true" />
+              <h4 class="ach-title">{a.title}</h4>
+              <p class="ach-detail mono">{a.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline-head {
+    margin-bottom: 4rem;
+  }
+  .tl {
+    display: flex;
+    flex-direction: column;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 1.6rem;
+  }
+  .tl-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tl-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid var(--text-faint);
+    background: var(--bg);
+    margin-top: 0.4rem;
+    flex-shrink: 0;
+  }
+  .tl-dot.work {
+    border-color: var(--ok);
+    box-shadow: 0 0 8px rgba(127, 184, 138, 0.5);
+  }
+  .tl-dot.edu {
+    border-color: var(--cyan);
+    box-shadow: 0 0 8px rgba(121, 180, 196, 0.5);
+  }
+  .tl-rule {
+    flex: 1;
+    width: 1px;
+    background: var(--line);
+    margin-top: 0.4rem;
+  }
+  .tl-item:last-child .tl-rule {
+    display: none;
+  }
+  .tl-content {
+    padding-bottom: 2.8rem;
+  }
+  .tl-period {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+  .tl-role {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0.4rem 0 0.25rem;
+  }
+  .tl-org {
+    font-size: 0.78rem;
+    color: var(--accent-warm);
+    margin-bottom: 1rem;
+  }
+  .tl-org em {
+    font-style: normal;
+    color: var(--text-faint);
+  }
+  .tl-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .tl-points li {
+    position: relative;
+    padding-left: 1.1rem;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 80ch;
+  }
+  .tl-points li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: var(--text-ghost);
+  }
+
+  .ach {
+    margin-top: 4rem;
+  }
+  .ach-head {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1.6rem;
+  }
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .ach-card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 1.5rem 1.5rem 1.6rem;
+    overflow: hidden;
+    transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .ach-card:hover {
+    border-color: rgba(236, 232, 225, 0.22);
+  }
+  .ach-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--c);
+    opacity: 0.8;
+  }
+  .ach-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .ach-detail {
+    font-size: 0.74rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+</style>

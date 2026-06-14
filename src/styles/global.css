@@ -1,0 +1,237 @@
+/* =========================================================
+   Design system — spatial, cinematic personal-brand portfolio
+   Color is used to encode meaning, not for decoration.
+   ========================================================= */
+
+:root {
+  /* Room tone / spatial depth */
+  --bg: #08090b;
+  --bg-elev: #0d0f12;
+  --panel: rgba(255, 255, 255, 0.024);
+  --panel-strong: rgba(255, 255, 255, 0.045);
+
+  /* Text */
+  --text: #ece8e1;            /* warm off-white */
+  --text-dim: rgba(236, 232, 225, 0.62);
+  --text-faint: rgba(236, 232, 225, 0.38);
+  --text-ghost: rgba(236, 232, 225, 0.16);
+
+  /* Accent — desaturated ivory */
+  --accent: #e8e2d2;
+  --accent-warm: #d8cdb4;
+
+  /* Status semantics */
+  --ok: #7fb88a;       /* success / completed / available */
+  --cyan: #79b4c4;     /* client delivery */
+  --amber: #d8c07f;    /* in-progress / awards */
+
+  /* Lines */
+  --line: rgba(236, 232, 225, 0.10);
+  --line-soft: rgba(236, 232, 225, 0.06);
+
+  /* Typography */
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+  /* Rhythm */
+  --radius: 6px;
+  --maxw: 1180px;
+  --section-pad: clamp(5rem, 14vh, 11rem);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: auto;
+}
+
+/* On non-touch devices we use the custom cursor and hide native */
+body.custom-cursor {
+  cursor: none;
+}
+body.custom-cursor a,
+body.custom-cursor button {
+  cursor: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Spatial layers ---------- */
+.scene-environment {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 80% at 70% -10%, rgba(216, 205, 180, 0.06), transparent 60%),
+    radial-gradient(90% 70% at 10% 110%, rgba(121, 180, 196, 0.045), transparent 60%),
+    linear-gradient(180deg, #07080a 0%, #090a0d 50%, #060708 100%);
+}
+.scene-environment::after {
+  /* subtle film grain via repeating noise */
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---------- Custom cursor ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(236, 232, 225, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease),
+    border-color 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.cursor-ring.is-active {
+  width: 56px;
+  height: 56px;
+  border-color: var(--accent);
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2.5rem;
+}
+.section-label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--text-ghost);
+}
+
+.headline {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Chips / tags ---------- */
+.chip {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 0.32rem 0.72rem;
+  white-space: nowrap;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.chip:hover {
+  color: var(--text);
+  border-color: rgba(236, 232, 225, 0.28);
+  background: var(--panel);
+}
+
+/* ---------- Tilt cards ---------- */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.2s !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

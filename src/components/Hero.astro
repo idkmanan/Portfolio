@@ -1,0 +1,371 @@
+---
+import { profile, heroStats } from "../data/content";
+---
+
+<section id="top" class="hero" data-parallax-root>
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <p class="hero-kicker mono" data-depth="0.2" style="--i: 0">
+        {profile.motto}
+      </p>
+
+      <h1 class="hero-name">
+        <span class="line" data-depth="0.5" style="--i: 1">{profile.firstName}</span>
+        <span class="line outline" data-depth="0.8" style="--i: 2">{profile.lastName}</span>
+      </h1>
+
+      <div class="hero-meta" data-depth="0.3" style="--i: 3">
+        <div class="meta-block">
+          <span class="meta-label mono">Role</span>
+          <span class="meta-value">{profile.role}</span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label mono">Company</span>
+          <span class="meta-value">
+            {profile.company}
+            <em class="mono">{profile.companyTenure}</em>
+          </span>
+        </div>
+      </div>
+
+      <p class="hero-tagline" data-depth="0.2" style="--i: 4">
+        {profile.tagline}
+      </p>
+
+      <div class="hero-stats" data-depth="0.15" style="--i: 5">
+        {
+          heroStats.map((s) => (
+            <div class="stat">
+              <span class="stat-value">{s.value}</span>
+              <span class="stat-label mono">{s.label}</span>
+              <span class="stat-sub mono">{s.sub}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="hero-actions" data-depth="0.1" style="--i: 6">
+        <a href="#projects" class="btn-primary" data-cursor>View work</a>
+        <div class="hero-social mono">
+          <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+          <span>·</span>
+          <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <span>·</span>
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-side" data-depth="0.6" style="--i: 4">
+      <div class="portrait tilt">
+        <img
+          class="portrait-img"
+          src="/images/manan.jpg"
+          alt={`Portrait of ${profile.firstName} ${profile.lastName}`}
+          width="640"
+          height="640"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="portrait-overlay" aria-hidden="true"></div>
+        <div class="portrait-chip mono">
+          <span class="dot"></span>
+          {profile.focus}
+        </div>
+        <div class="portrait-sub mono">{profile.focusSub}</div>
+        <div class="portrait-grid" aria-hidden="true"></div>
+      </div>
+    </aside>
+  </div>
+
+  <a href="#about" class="scroll-cue mono" aria-label="Scroll to about">
+    <span>Scroll</span>
+    <span class="scroll-line"></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-block: 7rem 4rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Staggered entrance */
+  .hero [style*="--i"] {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: heroIn 1s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 0.09s + 0.15s);
+  }
+  @keyframes heroIn {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-size: clamp(3.6rem, 12vw, 9rem);
+    margin-bottom: 2.4rem;
+  }
+  .hero-name .line {
+    display: block;
+  }
+  .hero-name .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-warm);
+    text-stroke: 1px var(--accent-warm);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 2.2rem;
+    flex-wrap: wrap;
+  }
+  .meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .meta-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .meta-value {
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .meta-value em {
+    display: block;
+    font-style: normal;
+    font-size: 0.74rem;
+    color: var(--text-faint);
+    margin-top: 0.2rem;
+  }
+
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    font-style: italic;
+    color: var(--text-dim);
+    max-width: 30ch;
+    margin-bottom: 2.6rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.6rem;
+    margin-bottom: 2.8rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .stat-sub {
+    font-size: 0.64rem;
+    color: var(--text-faint);
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.85rem 1.7rem;
+    border-radius: 100px;
+    transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: #fff;
+  }
+  .hero-social {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+  .hero-social a {
+    color: var(--text-dim);
+    transition: color 0.3s var(--ease);
+  }
+  .hero-social a:hover {
+    color: var(--text);
+  }
+
+  /* Portrait module */
+  .hero-side {
+    display: flex;
+    justify-content: center;
+  }
+  .portrait {
+    position: relative;
+    width: min(340px, 80vw);
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .portrait-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+    /* cinematic, restrained tone to match the room palette */
+    filter: grayscale(0.55) contrast(1.04) brightness(0.92) sepia(0.08);
+    transition: filter 0.6s var(--ease), transform 0.6s var(--ease);
+  }
+  .portrait:hover .portrait-img {
+    filter: grayscale(0.2) contrast(1.05) brightness(0.98);
+    transform: scale(1.03);
+  }
+  .portrait-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8, 9, 11, 0.45) 0%, transparent 28%, transparent 62%, rgba(8, 9, 11, 0.78) 100%),
+      radial-gradient(120% 90% at 50% 0%, rgba(216, 205, 180, 0.12), transparent 55%);
+    pointer-events: none;
+  }
+  .portrait-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 75%);
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .portrait-chip {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    background: rgba(8, 9, 11, 0.6);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 0.35rem 0.7rem;
+  }
+  .portrait-chip .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+  }
+  .portrait-sub {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    font-size: 0.66rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(var(--text-faint), transparent);
+    animation: scrollPulse 2s var(--ease) infinite;
+  }
+  @keyframes scrollPulse {
+    0%,
+    100% {
+      transform: scaleY(0.4);
+      opacity: 0.4;
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+      transform-origin: top;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-side {
+      order: -1;
+      justify-content: flex-start;
+    }
+    .portrait {
+      width: 180px;
+    }
+  }
+</style>

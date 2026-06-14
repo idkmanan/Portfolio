@@ -1,0 +1,118 @@
+---
+import { capabilities, techChips } from "../data/content";
+---
+
+<section id="skills" class="skills">
+  <div class="wrap skills-grid">
+    <div class="skills-rail">
+      <span class="section-label reveal">Core Capabilities</span>
+      <h2 class="headline reveal" data-delay="0.05s">
+        What I<br />actually build.
+      </h2>
+      <p class="skills-note mono reveal" data-delay="0.1s">
+        System competencies — not a buzzword list.
+      </p>
+
+      <div class="chip-cloud reveal" data-delay="0.15s">
+        {techChips.map((c) => <span class="chip">{c}</span>)}
+      </div>
+    </div>
+
+    <div class="skills-list">
+      {
+        capabilities.map((c, i) => (
+          <article class="cap tilt reveal" data-delay={`${0.05 * i}s`}>
+            <div class="cap-top">
+              <span class="cap-index mono">{c.index}</span>
+              <h3 class="cap-title">{c.title}</h3>
+            </div>
+            <p class="cap-summary">{c.summary}</p>
+            <div class="cap-tags">
+              {c.tags.map((t) => <span class="chip">{t}</span>)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .skills-rail {
+    position: sticky;
+    top: 96px;
+  }
+  .skills-note {
+    font-size: 0.74rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+    margin-top: 1.4rem;
+  }
+  .chip-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2.4rem;
+    max-width: 420px;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .cap {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 1.7rem 1.8rem;
+    transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .cap:hover {
+    border-color: rgba(236, 232, 225, 0.22);
+    background: var(--panel-strong);
+  }
+  .cap-top {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  .cap-index {
+    font-size: 0.78rem;
+    color: var(--accent-warm);
+    letter-spacing: 0.05em;
+  }
+  .cap-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  .cap-summary {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+  .cap-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  @media (max-width: 860px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+    .skills-rail {
+      position: static;
+    }
+  }
+</style>

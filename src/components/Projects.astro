@@ -1,0 +1,263 @@
+---
+import { projects } from "../data/content";
+
+const statusColor: Record<string, string> = {
+  completed: "var(--ok)",
+  delivery: "var(--cyan)",
+  "in-progress": "var(--amber)",
+  award: "var(--amber)",
+};
+---
+
+<section id="projects" class="projects">
+  <div class="wrap">
+    <span class="section-label reveal">Selected Work</span>
+    <h2 class="headline projects-head reveal" data-delay="0.05s">
+      What the work produced.
+    </h2>
+
+    <div class="proj-list">
+      {
+        projects.map((p, i) => (
+          <article class="proj reveal" data-delay={`${0.05 * i}s`} data-proj>
+            <button class="proj-summary" aria-expanded={i === 0 ? "true" : "false"} data-toggle>
+              <span class="proj-left">
+                <span
+                  class="proj-status"
+                  style={`--c: ${statusColor[p.status]}`}
+                  aria-hidden="true"
+                />
+                <span class="proj-name">{p.name}</span>
+                <span class="proj-statuslabel mono">{p.statusLabel}</span>
+              </span>
+              <span class="proj-right">
+                <span class="proj-title-inline">{p.title}</span>
+                <span class="proj-toggle" aria-hidden="true">+</span>
+              </span>
+            </button>
+
+            <div class="proj-detail" data-detail>
+              <div class="proj-detail-inner">
+                <p class="proj-context">{p.context}</p>
+                <ul class="proj-points">
+                  {p.points.map((pt) => (
+                    <li>
+                      <span class="bullet" aria-hidden="true" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <div class="proj-foot">
+                  <span class="proj-impact mono">{p.impact}</span>
+                  <div class="proj-meta">
+                    <div class="proj-tags">
+                      {p.tags.map((t) => (
+                        <span class="chip">{t}</span>
+                      ))}
+                    </div>
+                    {p.github ? (
+                      <a class="proj-link mono" href={p.github} target="_blank" rel="noopener">
+                        GitHub ↗
+                      </a>
+                    ) : (
+                      <span class="proj-link mono muted">Private</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-head {
+    margin-bottom: 3.5rem;
+  }
+  .proj-list {
+    border-top: 1px solid var(--line-soft);
+  }
+  .proj {
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .proj-summary {
+    width: 100%;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.8rem 0;
+    transition: padding-left 0.4s var(--ease);
+  }
+  .proj-summary:hover {
+    padding-left: 0.6rem;
+  }
+  .proj-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+  .proj-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c);
+  }
+  .proj-name {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 500;
+  }
+  .proj-statuslabel {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 0.25rem 0.6rem;
+  }
+  .proj-right {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    min-width: 0;
+  }
+  .proj-title-inline {
+    font-size: 0.86rem;
+    color: var(--text-faint);
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 36ch;
+  }
+  .proj-toggle {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    color: var(--text-dim);
+    transition: transform 0.4s var(--ease);
+    flex-shrink: 0;
+  }
+  .proj-summary[aria-expanded="true"] .proj-toggle {
+    transform: rotate(45deg);
+  }
+
+  .proj-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease);
+  }
+  .proj-summary[aria-expanded="true"] + .proj-detail {
+    grid-template-rows: 1fr;
+  }
+  .proj-detail-inner {
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  .proj-summary[aria-expanded="true"] + .proj-detail .proj-detail-inner {
+    opacity: 1;
+  }
+
+  .proj-context {
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 70ch;
+    padding-bottom: 1.4rem;
+  }
+  .proj-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 80ch;
+    padding-bottom: 1.8rem;
+  }
+  .proj-points li {
+    display: flex;
+    gap: 0.9rem;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .bullet {
+    margin-top: 0.55rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-warm);
+    flex-shrink: 0;
+  }
+  .proj-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2.2rem;
+  }
+  .proj-impact {
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: rgba(232, 226, 210, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 0.45rem 0.9rem;
+  }
+  .proj-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .proj-link {
+    font-size: 0.74rem;
+    color: var(--text);
+    transition: color 0.3s var(--ease);
+  }
+  .proj-link:hover {
+    color: var(--accent);
+  }
+  .proj-link.muted {
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 760px) {
+    .proj-title-inline {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>("[data-proj]");
+  items.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>("[data-toggle]");
+    btn?.addEventListener("click", () => {
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+      // one open at a time
+      items.forEach((other) => {
+        const ob = other.querySelector<HTMLButtonElement>("[data-toggle]");
+        ob?.setAttribute("aria-expanded", "false");
+      });
+      btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    });
+  });
+</script>

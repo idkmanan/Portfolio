@@ -1,0 +1,123 @@
+---
+import { profile } from "../data/content";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Work" },
+  { href: "#timeline", label: "Path" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand mono">
+      {profile.firstName.charAt(0)}{profile.lastName.charAt(0)}
+      <span class="brand-dot"></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {links.map((l) => <a href={l.href} class="mono">{l.label}</a>)}
+    </nav>
+
+    <div class="nav-clock mono" id="hud-clock" aria-hidden="true">
+      <span class="clock-loc">DEL</span>
+      <span class="clock-time">--:--:--</span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: linear-gradient(180deg, rgba(8, 9, 11, 0.7), rgba(8, 9, 11, 0));
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .nav.scrolled {
+    border-bottom-color: var(--line-soft);
+    background: rgba(8, 9, 11, 0.82);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .brand-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.9rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .nav-links a {
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    transition: color 0.3s var(--ease);
+  }
+  .nav-links a:hover {
+    color: var(--text);
+  }
+  .nav-clock {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+  }
+  .clock-time {
+    color: var(--text-dim);
+    min-width: 64px;
+  }
+  @media (max-width: 760px) {
+    .nav-links {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const timeEl = document.querySelector("#hud-clock .clock-time");
+  function tick() {
+    if (!timeEl) return;
+    const now = new Date();
+    const t = now.toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      timeZone: "Asia/Kolkata",
+    });
+    timeEl.textContent = t;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
